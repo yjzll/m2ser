@@ -25,5 +25,5 @@ jobs:
 
       - name: Rebuild m2ser.csv
         continue-on-error: true
-        run: python ./m2ser.py
+        run: python -m m2ser.py
 
