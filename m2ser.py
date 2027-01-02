@@ -112,5 +112,6 @@ bond["date"] = pd.to_datetime(bond["date"], errors="coerce").dt.normalize()
 bond = bond.drop_duplicates("date", keep="last").sort_values("date", ascending=True)
 m2_bond = pd.merge(m2_source, bond, on="date", how="inner")
 m2_bond = m2_bond.drop_duplicates()
+m2_bond['date'] = m2_bond['date'].astype(str)
 m2_bond.to_csv(M2_SOURCEFILE, index=False, header=True, encoding="utf-8")                
 
