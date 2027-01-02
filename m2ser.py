@@ -111,6 +111,7 @@ bond["date"] = pd.to_datetime(bond["date"],format='%Y-%m-%d')
 #bond["date"] = pd.to_datetime(bond["date"], errors="coerce").dt.normalize()
 bond = bond.drop_duplicates("date", keep="last").sort_values("date", ascending=True)
 bond['date'] = bond['date'].astype(str)
+print(bond['中国国债收益率30年'])
 m2_bond = pd.merge(m2_source, bond, on="date", how="outer")
 #m2_bond = m2_bond.drop_duplicates()
 
