@@ -3,7 +3,9 @@ name: update-data
 on:
   schedule:
     # 21:30 and 23:30 Beijing time, weekdays (fund NAVs are published in the evening)
+    - cron: "30 12 * * 1-5"
     - cron: "30 13 * * 1-5"
+    - cron: "30 14 * * 1-5"
     - cron: "30 15 * * 1-5"
   workflow_dispatch:
 
