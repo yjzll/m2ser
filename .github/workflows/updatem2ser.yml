@@ -1,0 +1,31 @@
+name: update-data
+
+on:
+  schedule:
+    # 21:30 and 23:30 Beijing time, weekdays (fund NAVs are published in the evening)
+    - cron: "30 13 * * 1-5"
+    - cron: "30 15 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild m2ser.csv
+        continue-on-error: true
+        run: python m2ser.py
+
