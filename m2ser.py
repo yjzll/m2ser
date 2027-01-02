@@ -99,21 +99,6 @@ for i in jc:
             if jcd_year == m2_date_year and jcd_month == m2_date_month:
                 m2_source.loc[j,'交叉'] = 1
                 continue
-bond = []
-bond = ak.bond_zh_us_yield_em(start_date="19901219")
 
-bond = bond.drop(labels=["中国国债收益率2年","中国国债收益率5年","中国国债收益率10年-2年","美国国债收益率2年"],axis=1)
-bond = bond.drop(labels=["美国国债收益率10年","美国国债收益率10年-2年","美国国债收益率30年"],axis=1)
-bond = bond.drop(labels=["中国GDP年增率","美国GDP年增率","美国国债收益率5年","中国国债收益率10年"],axis=1)
-#bond = pd.DataFrame.dropna(bond)
-bond = bond.rename(columns={"日期":"date"})
-bond["date"] = pd.to_datetime(bond["date"],format='%Y-%m-%d')
-#bond["date"] = pd.to_datetime(bond["date"], errors="coerce").dt.normalize()
-bond = bond.drop_duplicates("date", keep="last").sort_values("date", ascending=True)
-bond['date'] = bond['date'].astype(str)
-print(bond['中国国债收益率30年'])
-m2_bond = pd.merge(m2_source, bond, on="date", how="outer")
-#m2_bond = m2_bond.drop_duplicates()
-
-m2_bond.to_csv(M2_SOURCEFILE, index=False, header=True, encoding="utf-8")                
+m2_source.to_csv(M2_SOURCEFILE, index=False, header=True, encoding="utf-8")                
 
